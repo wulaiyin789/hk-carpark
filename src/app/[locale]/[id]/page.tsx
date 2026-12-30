@@ -29,7 +29,7 @@ export default async function CarParkPage({ params: { id, locale } }: { params: 
   return (
     <div className="container mx-auto p-4">
       <h1 className="text-2xl font-bold mb-4">{carPark.name}</h1>
-      <div className="bg-white text-gray-600 shadow-md rounded-lg p-6">
+      <div className="bg-card text-card-foreground shadow-md rounded-lg p-6">
         <p className="mb-2">
           <strong>{t('address')}:</strong> {carPark.displayAddress}
         </p>
@@ -55,21 +55,21 @@ export default async function CarParkPage({ params: { id, locale } }: { params: 
           <strong>{t('paymentMethods')}:</strong> {carPark.paymentMethods?.join(', ')}
         </p>
         <h2 className="text-xl font-semibold mt-4 mb-2">{t('vacancies')}</h2>
-        <ul className="list-disc pl-5 mb-4 text-gray-600">
+        <ul className="list-disc pl-5 mb-4 text-muted-foreground">
           <li>
-            {t('privateCar')}: {carPark.vacancy.privateCar?.[0]?.vacancy || 'N/A'}
+            {t('privateCar')}: {carPark.vacancy.privateCar?.[0]?.vacancy ?? 'N/A'}
           </li>
           <li>
-            {t('lgv')}: {carPark.vacancy.LGV?.[0]?.vacancy || 'N/A'}
+            {t('lgv')}: {carPark.vacancy.LGV?.[0]?.vacancy ?? 'N/A'}
           </li>
           <li>
-            {t('hgv')}: {carPark.vacancy.HGV?.[0]?.vacancy || 'N/A'}
+            {t('hgv')}: {carPark.vacancy.HGV?.[0]?.vacancy ?? 'N/A'}
           </li>
           <li>
-            {t('motorcycle')}: {carPark.vacancy.motorCycle?.[0]?.vacancy || 'N/A'}
+            {t('motorcycle')}: {carPark.vacancy.motorCycle?.[0]?.vacancy ?? 'N/A'}
           </li>
         </ul>
-        <Link href={`/`} className="text-gray-600">
+        <Link href={`/`} className="text-foreground">
           <Button>{t('backToMap')}</Button>
         </Link>
       </div>

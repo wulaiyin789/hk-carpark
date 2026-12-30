@@ -1,10 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@radix-ui/themes'
 
 // Components
+import { Button } from './ui/Button'
 import { Input } from './ui/Input'
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from './ui/Table'
 
@@ -24,26 +24,41 @@ export default function CarParkTable({ carParks, onSelectCarPark }: CarParkTable
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 10
 
+  const normalizedSearchTerm = searchTerm.trim().toLocaleLowerCase()
   const filteredCarParks = carParks.filter(
-    (carPark) => carPark.name.toLowerCase().includes(searchTerm.toLowerCase()) || carPark.park_Id.includes(searchTerm)
+    (carPark) =>
+      carPark.name.toLocaleLowerCase().includes(normalizedSearchTerm) ||
+      carPark.park_Id.toLocaleLowerCase().includes(normalizedSearchTerm) ||
+      carPark.displayAddress.toLocaleLowerCase().includes(normalizedSearchTerm)
   )
 
-  const totalPages = Math.ceil(filteredCarParks.length / itemsPerPage)
-  const startIndex = (currentPage - 1) * itemsPerPage
+  const totalPages = Math.max(1, Math.ceil(filteredCarParks.length / itemsPerPage))
+  const displayedPage = Math.min(currentPage, totalPages)
+  const startIndex = (displayedPage - 1) * itemsPerPage
   const paginatedCarParks = filteredCarParks.slice(startIndex, startIndex + itemsPerPage)
 
+  useEffect(() => {
+    if (currentPage !== displayedPage) {
+      setCurrentPage(displayedPage)
+    }
+  }, [currentPage, displayedPage])
+
   return (
-    <div className="space-y-4">
-      <div className="flex justify-center">
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="flex shrink-0 justify-center p-4 pb-3">
         <Input
           type="text"
           placeholder={t('search')}
+          aria-label={t('search')}
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={(e) => {
+            setSearchTerm(e.target.value)
+            setCurrentPage(1)
+          }}
           className="w-full"
         />
       </div>
-      <Table>
+      <Table containerClassName="min-h-0 flex-1">
         <TableHeader>
           <TableRow>
             <TableHead className="sticky top-0 bg-background">{t('id')}</TableHead>
@@ -65,28 +80,45 @@ export default function CarParkTable({ carParks, onSelectCarPark }: CarParkTable
                 </span>
               </TableCell>
               <TableCell>
-                <Link href={`/${carPark.park_Id}`} className="text-blue-500 hover:underline">
-                  {carPark.name}
-                </Link>
+                <div className="flex flex-col items-start gap-1">
+                  <Link href={`/${carPark.park_Id}`} className="text-blue-500 hover:underline">
+                    {carPark.name}
+                  </Link>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => onSelectCarPark(carPark)}
+                    aria-label={t('showOnMapFor', { name: carPark.name })}
+                  >
+                    {t('showOnMap')}
+                  </Button>
+                </div>
               </TableCell>
               <TableCell>{carPark.displayAddress}</TableCell>
-              <TableCell>{carPark.vacancy.privateCar[0]?.vacancy || 'N/A'}</TableCell>
+              <TableCell>{carPark.vacancy.privateCar[0]?.vacancy ?? 'N/A'}</TableCell>
             </TableRow>
           ))}
+          {paginatedCarParks.length === 0 && (
+            <TableRow>
+              <TableCell colSpan={4} className="py-8 text-center text-muted-foreground">
+                {t('noResults')}
+              </TableCell>
+            </TableRow>
+          )}
         </TableBody>
       </Table>
-      <div className="flex justify-between items-center">
-        <Button onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))} disabled={currentPage === 1}>
-          Previous
+      <div className="flex shrink-0 items-center justify-between border-t bg-background p-3">
+        <Button onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))} disabled={displayedPage === 1}>
+          {t('previous')}
         </Button>
         <span>
-          Page {currentPage} of {totalPages}
+          {t('pageStatus', { current: displayedPage, total: totalPages })}
         </span>
         <Button
           onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-          disabled={currentPage === totalPages}
+          disabled={displayedPage === totalPages}
         >
-          Next
+          {t('next')}
         </Button>
       </div>
     </div>

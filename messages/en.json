@@ -1,5 +1,10 @@
 {
   "title": "HK Car Park Info",
+  "home": {
+    "loading": "Loading car park data...",
+    "loadError": "Unable to load car park data. Please try again.",
+    "retry": "Retry"
+  },
   "language": {
     "english": "English",
     "simplifiedChinese": "简体中文",
@@ -10,7 +15,19 @@
     "id": "ID",
     "name": "Name",
     "address": "Address",
-    "vacancies": "Vacancies"
+    "vacancies": "Vacancies",
+    "showOnMap": "Show on map",
+    "showOnMapFor": "Show {name} on map",
+    "noResults": "No car parks found.",
+    "previous": "Previous",
+    "next": "Next",
+    "pageStatus": "Page {current} of {total}"
+  },
+  "themeToggle": {
+    "label": "Select theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
   },
   "map": {
     "resetView": "Reset View",

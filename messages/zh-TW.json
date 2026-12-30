@@ -1,5 +1,10 @@
 {
   "title": "香港停車場資訊",
+  "home": {
+    "loading": "正在載入停車場資料...",
+    "loadError": "無法載入停車場資料，請重試。",
+    "retry": "重試"
+  },
   "language": {
     "english": "英文",
     "simplifiedChinese": "简體中文",
@@ -10,7 +15,19 @@
     "id": "ID",
     "name": "名稱",
     "address": "地址",
-    "vacancies": "空位數量"
+    "vacancies": "空位數量",
+    "showOnMap": "在地圖上顯示",
+    "showOnMapFor": "在地圖上顯示{name}",
+    "noResults": "找不到停車場。",
+    "previous": "上一頁",
+    "next": "下一頁",
+    "pageStatus": "第 {current} 頁，共 {total} 頁"
+  },
+  "themeToggle": {
+    "label": "選擇主題",
+    "light": "淺色",
+    "dark": "深色",
+    "system": "系統"
   },
   "map": {
     "resetView": "重設視圖",
