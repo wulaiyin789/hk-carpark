@@ -9,9 +9,10 @@ export type Address = {
 };
 
 export type RenditionUrls = {
-  square: string;
-  thumbnail: string;
-  banner: string;
+  square?: string;
+  thumbnail?: string;
+  banner?: string;
+  carpark_photo?: string;
 };
 
 export type OpeningHours = {
@@ -47,7 +48,7 @@ export type CarParkInfo = {
   latitude: number;
   longitude: number;
   contactNo: string;
-  renditionUrls: RenditionUrls;
+  renditionUrls?: RenditionUrls;
   website: string;
   opening_status: string;
   openingHours: OpeningHours[];

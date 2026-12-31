@@ -3,11 +3,13 @@ import { getTranslations } from 'next-intl/server'
 import { Button } from '@radix-ui/themes'
 
 // Lib
+import { getCarParkImageUrls } from '../../lib/carpark-images'
 import { getCombinedCarParkData } from '../../lib/api'
 import { Link } from '@/src/i18n/routing'
 
 // Types
 import { Locale } from '@/src/i18n/request'
+import CarParkImageCarousel from '../../components/CarParkImageCarousel'
 
 // export async function generateStaticParams() {
 //   const carParks = await getCombinedCarParkData('zh_TW')
@@ -30,6 +32,11 @@ export default async function CarParkPage({ params: { id, locale } }: { params: 
     <div className="container mx-auto p-4">
       <h1 className="text-2xl font-bold mb-4">{carPark.name}</h1>
       <div className="bg-card text-card-foreground shadow-md rounded-lg p-6">
+        <CarParkImageCarousel
+          key={carPark.park_Id}
+          images={getCarParkImageUrls(carPark.renditionUrls)}
+          carParkName={carPark.name}
+        />
         <p className="mb-2">
           <strong>{t('address')}:</strong> {carPark.displayAddress}
         </p>

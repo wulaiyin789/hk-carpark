@@ -147,3 +147,23 @@ body {
   font-size: 14px;
   font-weight: 700;
 }
+
+.metered-cluster-icon {
+  background: none;
+  border: none;
+}
+
+.metered-cluster-count {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #0f766e;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 45%);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
